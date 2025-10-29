@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>民宿工作日誌系統 - 登入</title>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-card {
+            width: 400px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .login-card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .info-text {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #909399;
+            text-align: left;
+        }
+        .error {
+            color: red;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>民宿工作日誌系統登入</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            <label for="username">帳號:</label><br>
+            <input type="text" id="username" name="username" required><br><br>
+            <label for="password">密碼:</label><br>
+            <input type="password" id="password" name="password" required><br><br>
+            <button type="submit">登入</button>
+        </form>
+        <div class="info-text">
+            <p>預設帳號: admin / admin (管理員)</p>
+            <p>測試帳號: frontend / 123 (前台人員)</p>
+            <p>測試帳號: maintenance / 123 (維修人員)</p>
+        </div>
+    </div>
+</body>
+</html>
